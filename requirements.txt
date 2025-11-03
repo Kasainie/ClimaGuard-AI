@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+pydantic
+numpy
+pandas
+shapely
+sqlalchemy
+geoalchemy2
+psycopg2-binary
+joblib
+lightgbm
+requests
+apscheduler
+python-dotenv
+earthengine-api
+sentinelhub

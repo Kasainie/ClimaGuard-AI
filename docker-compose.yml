@@ -1,0 +1,25 @@
+        version: '3.8'
+services:
+  web:
+    build: .
+    volumes:
+      - ./:/app
+      - ./secrets:/secrets:ro
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+  postgres:
+    image: postgis/postgis:15-3.3
+    environment:
+      POSTGRES_DB: climaguard
+      POSTGRES_USER: climaguard
+      POSTGRES_PASSWORD: climaguard
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
